@@ -1,0 +1,6 @@
+{
+  "name": "KHTN-Hóa Học 3D Studio – THCS Trường Vinh 1",
+  "description": "Ứng dụng giảng dạy, kiểm tra đánh giá và phòng thí nghiệm ảo 3D môn Khoa học Tự nhiên (Phần Hóa học) bộ Kết nối tri thức với cuộc sống (Lớp 6, 7, 8, 9) – Trường THCS Trường Vinh 1, Nghệ An.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

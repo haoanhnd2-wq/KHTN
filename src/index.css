@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+:root {
+  --studio-primary: #0F4C81;
+  --studio-secondary: #00A896;
+  --studio-accent: #FF6B4A;
+  --studio-text: #0F172A;
+  --studio-on-primary: #FFFFFF;
+}
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-doc: "Times New Roman", Times, Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    outline-color: var(--studio-primary);
+  }
+
+  sub,
+  sup {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  sup {
+    top: -0.45em;
+  }
+
+  sub {
+    bottom: -0.22em;
+  }
+}
+
+.doc-times {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  line-height: 1.42;
+}
+
+.doc-times table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.doc-times th,
+.doc-times td {
+  border: 1px solid #0f172a;
+  padding: 5px 8px;
+  vertical-align: top;
+}
+
+/* Background Studio Patterns */
+.bg-science-grid {
+  background-color: #f4f8fc;
+  background-image:
+    linear-gradient(to right, rgba(15, 76, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 76, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 168, 150, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 168, 150, 0.05) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+
+.bg-molecular-pattern {
+  background-color: #f3f7fb;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='104' viewBox='0 0 120 104' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F4C81' stroke-opacity='0.09' stroke-width='1.5'%3E%3Cpolygon points='30,6 56,21 56,51 30,66 4,51 4,21'/%3E%3Cpolygon points='90,38 116,53 116,83 90,98 64,83 64,53'/%3E%3Cline x1='56' y1='51' x2='64' y2='53'/%3E%3Ccircle cx='30' cy='6' r='3' fill='%2300A896' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='90' cy='98' r='3' fill='%230F4C81' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 104px;
+}
+
+.bg-glass-gradient {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(15, 76, 129, 0.16), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(0, 168, 150, 0.18), transparent 45%),
+    radial-gradient(circle at 52% 88%, rgba(255, 107, 74, 0.13), transparent 46%),
+    linear-gradient(135deg, #f8fbff 0%, #eef5fc 55%, #f2faf8 100%);
+}
+
+.bg-dark-studio {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(124, 77, 255, 0.16), transparent 46%),
+    linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+}
+
+/* Gentle SVG Scientific Visual Animations */
+@keyframes svgOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes svgBubbleRise {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+}
+
+@keyframes svgSparkPulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes svgArrowFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes svgGentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes svgPhShimmer {
+  0%, 100% {
+    transform: translateX(0px);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 1;
+  }
+}
+
+@keyframes svgPrecipFall {
+  0% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0.85;
+  }
+}
+
+.anim-orbit {
+  transform-origin: 180px 120px;
+  animation: svgOrbitSpin 11s linear infinite;
+}
+
+.anim-orbit-slow {
+  transform-origin: 180px 120px;
+  animation: svgOrbitSpin 18s linear infinite reverse;
+}
+
+.anim-bubble {
+  animation: svgBubbleRise 3.2s ease-in infinite;
+}
+
+.anim-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgSparkPulse 2.4s ease-in-out infinite;
+}
+
+.anim-arrow-dash {
+  stroke-dasharray: 7 5;
+  animation: svgArrowFlow 1.8s linear infinite;
+}
+
+.anim-float {
+  animation: svgGentleFloat 4.2s ease-in-out infinite;
+}
+
+.anim-ph-marker {
+  animation: svgPhShimmer 4.5s ease-in-out infinite;
+}
+
+.anim-precip {
+  animation: svgPrecipFall 3.6s ease-in infinite;
+}
+
+/* Custom subtle scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Presentation & Print clean white override */
+body.presentation-print-mode {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Decree 30/2020/ND-CP & Slide Deck Print Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 18mm 20mm 25mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.print-slides-landscape {
+    margin: 0 !important;
+  }
+
+  body.print-slides-landscape .print-slide-sheet {
+    page-break-after: always;
+    break-after: page;
+    width: 100%;
+    min-height: 175mm;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12mm;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .doc-paper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
+
+@media print and (orientation: landscape) {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .anim-orbit,
+  .anim-orbit-slow,
+  .anim-bubble,
+  .anim-spark,
+  .anim-arrow-dash,
+  .anim-float,
+  .anim-ph-marker,
+  .anim-precip {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
